@@ -1,0 +1,343 @@
+.relation-block {
+  position: relative;
+}
+
+.relation-block:not(.relation-block--has-item) {
+  padding: 16px;
+  border: 2px solid var(--theme--border-color);
+  border-radius: var(--theme--border-radius);
+  margin: 12px 0;
+  background-color: var(--theme--background);
+}
+
+.relation-block:not(.relation-block--has-item)::before {
+  content: 'Relation Block';
+  display: block;
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  background-color: var(--theme--background);
+  color: var(--theme--foreground-subdued);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 4px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.relation-block__list-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border: var(--theme--border-width) solid var(--theme--border-color);
+  border-radius: var(--theme--border-radius);
+  background-color: var(--theme--background);
+  cursor: pointer;
+  transition: all var(--fast) var(--transition);
+  margin-bottom: 8px;
+}
+
+.relation-block__list-item:hover {
+  background-color: var(--theme--background-subdued);
+  border-color: var(--theme--border-color-hover);
+}
+
+.relation-block__list-item.deleted {
+  border-color: var(--danger-25);
+  background-color: var(--danger-10);
+}
+
+.relation-block__list-item.deleted:hover {
+  border-color: var(--danger-50);
+  background-color: var(--danger-25);
+}
+
+.relation-block__list-item.deleted .relation-block__collection {
+  color: var(--theme--danger);
+}
+
+.relation-block__collection {
+  color: var(--theme--primary);
+  white-space: nowrap;
+  margin-right: 1ch;
+  font-weight: 500;
+}
+
+.relation-block__spacer {
+  flex-grow: 1;
+}
+
+.relation-block__item-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.relation-block__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 6px;
+  background-color: var(--theme--foreground-subdued);
+}
+
+.relation-block__status-dot[data-status="published"] { background-color: var(--theme--success); }
+.relation-block__status-dot[data-status="draft"]     { background-color: var(--theme--foreground-subdued); }
+.relation-block__status-dot[data-status="archived"]  { background-color: var(--theme--warning); }
+
+.relation-block__item-text {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.relation-block__item-text:hover {
+  text-decoration: underline;
+}
+
+.relation-block__item-text:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--theme--primary);
+  outline-offset: 2px;
+}
+
+.disabled .relation-block__list-item {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.disabled .relation-block__item-text {
+  color: var(--theme--foreground-subdued);
+}
+
+.relation-block__clear-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--theme--border-radius);
+  color: var(--theme--foreground-subdued);
+  cursor: pointer;
+  transition: color var(--fast) var(--transition), background-color var(--fast) var(--transition);
+}
+
+.relation-block__clear-icon:hover {
+  color: var(--theme--danger);
+  background-color: var(--danger-10);
+}
+
+.relation-block__clear-icon i {
+  display: block;
+  font-family: "Material Symbols";
+  font-weight: 400;
+  font-size: 20px;
+  font-style: normal !important;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "liga";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.relation-block__clear-icon i::after {
+  content: attr(data-icon);
+}
+
+.relation-block__empty {
+  color: var(--theme--foreground-subdued);
+  font-style: italic;
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+.relation-block__warning-text {
+  color: var(--theme--warning);
+}
+
+.relation-block__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.relation-block__btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.relation-block__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 140px;
+  height: 44px;
+  padding: 0 19px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 22px;
+  border-radius: var(--theme--border-radius);
+  border: var(--theme--border-width) solid var(--theme--primary);
+  background-color: var(--theme--primary);
+  color: var(--foreground-inverted, #fff);
+  cursor: pointer;
+  transition: background-color var(--fast) var(--transition), border var(--fast) var(--transition);
+  white-space: nowrap;
+}
+
+.relation-block__btn i {
+  display: inline-block;
+  font-family: "Material Symbols";
+  font-weight: 400;
+  font-size: 20px;
+  font-style: normal !important;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "liga";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.relation-block__btn i::after {
+  content: attr(data-icon);
+}
+
+.relation-block__btn svg {
+  flex-shrink: 0;
+}
+
+.relation-block__btn:hover {
+  background-color: var(--theme--primary-accent);
+  border-color: var(--theme--primary-accent);
+}
+
+.relation-block__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.relation-block__btn-primary {
+  background-color: var(--theme--primary);
+  color: var(--foreground-inverted, #fff);
+  border-color: var(--theme--primary);
+}
+
+.relation-block__btn-primary:hover {
+  background-color: var(--theme--primary-accent);
+  border-color: var(--theme--primary-accent);
+}
+
+.relation-block__btn-secondary {
+  background-color: transparent;
+  color: var(--theme--primary);
+  border-color: var(--theme--primary);
+}
+
+.relation-block__btn-secondary:hover {
+  background-color: color-mix(in srgb, var(--theme--primary) 10%, transparent);
+}
+
+.relation-block__btn-danger {
+  background-color: var(--theme--danger);
+  color: var(--foreground-inverted, #fff);
+  border-color: var(--theme--danger);
+}
+
+.relation-block__btn-danger:hover {
+  background-color: var(--theme--danger-accent);
+  border-color: var(--theme--danger-accent);
+}
+
+.relation-block__dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.relation-block__dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  background: var(--theme--background);
+  border: var(--theme--border-width) solid var(--theme--border-color);
+  border-radius: var(--theme--border-radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.relation-block__dropdown-item {
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--fast) var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--theme--foreground);
+}
+
+.relation-block__dropdown-item:hover {
+  background-color: var(--theme--background-subdued);
+}
+
+.relation-block__dropdown-item:first-child {
+  border-radius: var(--theme--border-radius) var(--theme--border-radius) 0 0;
+}
+
+.relation-block__dropdown-item:last-child {
+  border-radius: 0 0 var(--theme--border-radius) var(--theme--border-radius);
+}
+
+.relation-block__dropdown-icon {
+  display: inline-block;
+  font-family: "Material Symbols";
+  font-weight: 400;
+  font-size: 18px;
+  font-style: normal !important;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "liga";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  color: var(--theme--foreground-subdued);
+  flex-shrink: 0;
+  width: 18px;
+  text-align: center;
+}
+
+.relation-block__dropdown-icon::after {
+  content: attr(data-icon);
+}
