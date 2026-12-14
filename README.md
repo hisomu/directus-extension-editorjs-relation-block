@@ -1,4 +1,4 @@
-# Directus relation block editor
+# Directus Editor.js relation block editor
 
 This interface loads Directus Many-to-Any (M2A) relations into Editor.js so you can edit them as blocks. Each relation block points to an item in the M2A junction collection.
 
