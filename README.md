@@ -1,5 +1,7 @@
 # Directus Editor.js relation block editor
 
+[![npm](https://img.shields.io/npm/v/@hisomu/directus-extension-editorjs-relation-block)](https://www.npmjs.com/package/@hisomu/directus-extension-editorjs-relation-block)
+
 This interface loads Directus Many-to-Any (M2A) relations into Editor.js so you can edit them as blocks. Each relation block points to an item in the M2A junction collection.
 
 ## Install
