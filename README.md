@@ -4,7 +4,19 @@ This interface loads Directus Many-to-Any (M2A) relations into Editor.js so you 
 
 ## Install
 
-Install the package in your Directus project, then rebuild and restart Directus.
+Install the package in your Directus project, then restart Directus.
+
+```bash
+npm install @hisomu/directus-extension-editorjs-relation-block
+```
+
+Directus loads packages named `directus-extension-*`, including scoped ones, from `node_modules`. In Docker, add the package to the image or mount an `extensions` folder that contains it.
+
+The extension supports Directus `^10.10.0 || ^12.0.0`.
+
+## License
+
+The extension is licensed under the Business Source License 1.1. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Configure M2A relation blocks
 

@@ -1,9 +1,21 @@
 {
-	"name": "@hisomu/directus-extension-relation-block",
+	"name": "@hisomu/directus-extension-editorjs-relation-block",
 	"description": "Directus block editor interface with M2A relation blocks",
 	"icon": "extension",
 	"version": "1.0.0",
 	"license": "SEE LICENSE IN LICENSE",
+	"author": "Mike Pollard",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/hisomu/directus-extension-editorjs-relation-block.git"
+	},
+	"homepage": "https://github.com/hisomu/directus-extension-editorjs-relation-block#readme",
+	"bugs": {
+		"url": "https://github.com/hisomu/directus-extension-editorjs-relation-block/issues"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
 	"keywords": [
 		"directus",
 		"directus-extension",
@@ -16,8 +28,7 @@
 		"dist",
 		"README.md",
 		"LICENSE",
-		"THIRD_PARTY_NOTICES.md",
-		"licenses"
+		"THIRD_PARTY_NOTICES.md"
 	],
 	"directus:extension": {
 		"type": "interface",
@@ -64,9 +75,5 @@
 		"lodash-es": "^4.18.1",
 		"axios": "1.20.0"
 	},
-	"main": "dist/index.js",
-	"directories": {
-		"test": "test"
-	},
-	"author": ""
+	"main": "dist/index.js"
 }
